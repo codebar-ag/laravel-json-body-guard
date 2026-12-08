@@ -2,10 +2,11 @@
 
 All notable changes to `laravel-json-body-guard` will be documented in this file.
 
-## Unreleased
+## v14.0.1 - 2026-12-08
 
 ### Changed
 - PHP 8.3 and 8.4 are no longer supported; PHP 8.5 is required.
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
 
 ## v14.0.0 - 2026-12-08
 
