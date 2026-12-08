@@ -33,7 +33,7 @@ final class LaravelJsonBodyGuardServiceProvider extends ServiceProvider
 
         $this->commands([InstallCommand::class]);
 
-        AboutCommand::add('JSON Body Guard', fn (): array => $this->about());
+        AboutCommand::add('Json Body Guard', fn (): array => $this->about());
     }
 
     /**

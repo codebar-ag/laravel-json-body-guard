@@ -74,7 +74,7 @@ the file into its config, so `config('json-body-guard.allow')` works as usual on
 Check the current state with `php artisan about`:
 
 ```
-  JSON Body Guard .......................................................
+  Json Body Guard .......................................................
   Enabled .......................................................... ENABLED
   Front controller ................................................. GUARDED
   Max body size ...................................................... 64 KB
