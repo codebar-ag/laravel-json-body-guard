@@ -4,7 +4,10 @@ All notable changes to `laravel-json-body-guard` will be documented in this file
 
 ## Unreleased
 
-- Breaking: PHP 8.x–8.4 are no longer supported; PHP 8.5 is required.
+### Changed
+- PHP 8.3 and 8.4 are no longer supported; PHP 8.5 is required.
+
+## v14.0.0 - 2026-12-08
 
 ### Added
 - `JsonBodyGuard`: rejects JSON bodies outside an allow list (`415`) and above a size limit (`413`) in
