@@ -51,7 +51,7 @@ configured limit, and only when `Content-Length` is missing.
 
 | Package | PHP | Laravel |
 |---|---|---|
-| v14.0.1 and later | 8.5, 8.6 | 13 |
+| v14.0.1 and later | ^8.5 (8.5, 8.6 and later) | 13 |
 | v14.0.0 | 8.3, 8.4, 8.5, 8.6 | 13 |
 
 ## Installation
