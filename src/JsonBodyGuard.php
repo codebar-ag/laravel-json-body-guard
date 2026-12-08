@@ -2,11 +2,19 @@
 
 declare(strict_types=1);
 
-namespace CodebarAg\JsonBodyGuard;
+namespace CodebarAg\LaravelJsonBodyGuard;
 
+/**
+ * Rejects JSON request bodies before the framework decodes them.
+ *
+ * Runs in public/index.php, ahead of Request::capture(), so it must not depend on the container,
+ * the config repository or anything else that only exists once Laravel has booted.
+ */
 final class JsonBodyGuard
 {
     public const int DEFAULT_MAX_BYTES = 64 * 1024;
+
+    public const string DEFAULT_CONFIG_FILE = __DIR__.'/../config/json-body-guard.php';
 
     /** @var list<string> */
     private array $patterns = [];
@@ -38,9 +46,12 @@ final class JsonBodyGuard
         return $guard;
     }
 
+    /**
+     * Load the published config file, or the package defaults when it has not been published yet.
+     */
     public static function fromConfigFile(string $path): self
     {
-        $config = require $path;
+        $config = require is_file($path) ? $path : self::DEFAULT_CONFIG_FILE;
 
         return self::fromConfig(is_array($config) ? $config : []);
     }
@@ -79,7 +90,27 @@ final class JsonBodyGuard
         return $this;
     }
 
+    public function isEnabled(): bool
+    {
+        return $this->enabled;
+    }
+
+    public function maxBytesAllowed(): int
+    {
+        return $this->maxBytes;
+    }
+
     /**
+     * @return list<string>
+     */
+    public function allowedPaths(): array
+    {
+        return $this->patterns;
+    }
+
+    /**
+     * Send a plain-text rejection and end the request when the body must not reach the application.
+     *
      * @param  array<mixed>|null  $server
      */
     public function guard(?array $server = null): void
@@ -96,6 +127,8 @@ final class JsonBodyGuard
     }
 
     /**
+     * Decide about a request without sending anything: null lets it through.
+     *
      * @param  array<mixed>  $server
      */
     public function inspect(array $server): ?Rejection

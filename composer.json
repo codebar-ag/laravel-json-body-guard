@@ -1,17 +1,16 @@
 {
-    "name": "codebar-ag/json-body-guard",
-    "description": "Rejects JSON request bodies before your PHP application decodes them, except on allow-listed paths, to stop hash-collision denial of service",
+    "name": "codebar-ag/laravel-json-body-guard",
+    "description": "Rejects JSON request bodies before Laravel decodes them, except on allow-listed paths, to stop hash-collision denial of service",
     "keywords": [
         "codebar-ag",
-        "php",
         "laravel",
-        "symfony",
+        "laravel-json-body-guard",
         "security",
         "hashdos",
         "json",
         "denial-of-service"
     ],
-    "homepage": "https://github.com/codebar-ag/json-body-guard",
+    "homepage": "https://github.com/codebar-ag/laravel-json-body-guard",
     "license": "MIT",
     "authors": [
         {
@@ -22,11 +21,13 @@
         }
     ],
     "require": {
-        "php": "8.3.*|8.4.*|8.5.*"
+        "php": "8.3.*|8.4.*|8.5.*",
+        "illuminate/console": "^13.0",
+        "illuminate/contracts": "^13.0",
+        "illuminate/support": "^13.0"
     },
     "require-dev": {
         "illuminate/http": "^13.0",
-        "illuminate/support": "^13.0",
         "larastan/larastan": "^3.9",
         "laravel/pint": "^1.21",
         "orchestra/testbench": "^11.0",
@@ -34,23 +35,20 @@
         "pestphp/pest-plugin-laravel": "^4.0",
         "phpstan/phpstan": "^2.1"
     },
-    "suggest": {
-        "illuminate/support": "Registers the config file with Laravel so it can be published and read through config()"
-    },
     "autoload": {
         "psr-4": {
-            "CodebarAg\\JsonBodyGuard\\": "src/"
+            "CodebarAg\\LaravelJsonBodyGuard\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "CodebarAg\\JsonBodyGuard\\Tests\\": "tests/"
+            "CodebarAg\\LaravelJsonBodyGuard\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "CodebarAg\\JsonBodyGuard\\Laravel\\JsonBodyGuardServiceProvider"
+                "CodebarAg\\LaravelJsonBodyGuard\\LaravelJsonBodyGuardServiceProvider"
             ]
         }
     },

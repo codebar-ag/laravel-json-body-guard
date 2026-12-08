@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use CodebarAg\JsonBodyGuard\Tests\TestCase;
+use CodebarAg\LaravelJsonBodyGuard\Tests\TestCase;
 
-uses(TestCase::class)->in('Laravel');
+uses(TestCase::class)->in(__DIR__);

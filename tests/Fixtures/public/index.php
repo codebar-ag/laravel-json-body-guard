@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use CodebarAg\JsonBodyGuard\JsonBodyGuard;
+use CodebarAg\LaravelJsonBodyGuard\JsonBodyGuard;
 
 $root = __DIR__;
 

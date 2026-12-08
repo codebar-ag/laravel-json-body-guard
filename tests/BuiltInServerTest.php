@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use CodebarAg\JsonBodyGuard\Tests\Support\FixtureServer;
+use CodebarAg\LaravelJsonBodyGuard\Tests\Support\FixtureServer;
 
 function fixtureServer(): FixtureServer
 {

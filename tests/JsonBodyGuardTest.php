@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use CodebarAg\JsonBodyGuard\JsonBodyGuard;
-use CodebarAg\JsonBodyGuard\Reason;
+use CodebarAg\LaravelJsonBodyGuard\JsonBodyGuard;
+use CodebarAg\LaravelJsonBodyGuard\Reason;
 
 /**
  * @return array<string, string>
@@ -114,7 +114,7 @@ it('reads at most the limit plus one byte when no content length is given', func
 });
 
 it('treats an unreadable input stream as an empty body', function () {
-    $guard = JsonBodyGuard::denyAll()->readingFrom(sys_get_temp_dir().'/does-not-exist-'.uniqid());
+    $guard = JsonBodyGuard::denyAll()->readingFrom(sys_get_temp_dir().'/does-not-exist-'.bin2hex(random_bytes(4)));
 
     expect($guard->inspect(jsonServer('/', null)))->toBeNull();
 });
@@ -182,4 +182,21 @@ it('loads a config file', function () {
     expect(JsonBodyGuard::fromConfigFile($file)->inspect(jsonServer('/', 1))?->reason)->toBe(Reason::PathNotAllowed);
 
     unlink($file);
+});
+
+it('falls back to the package defaults when the config file has not been published', function () {
+    $guard = JsonBodyGuard::fromConfigFile(sys_get_temp_dir().'/missing-'.bin2hex(random_bytes(4)).'.php');
+
+    expect($guard->isEnabled())->toBeTrue()
+        ->and($guard->maxBytesAllowed())->toBe(JsonBodyGuard::DEFAULT_MAX_BYTES)
+        ->and($guard->allowedPaths())->toBe([])
+        ->and($guard->inspect(jsonServer('/', 1))?->reason)->toBe(Reason::PathNotAllowed);
+});
+
+it('exposes its normalized settings', function () {
+    $guard = JsonBodyGuard::allow('webhooks/*', '/api/graphql/')->maxBytes(-5)->enable(false);
+
+    expect($guard->allowedPaths())->toBe(['/webhooks/*', '/api/graphql'])
+        ->and($guard->maxBytesAllowed())->toBe(0)
+        ->and($guard->isEnabled())->toBeFalse();
 });

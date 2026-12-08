@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace CodebarAg\JsonBodyGuard;
+namespace CodebarAg\LaravelJsonBodyGuard;
 
 enum Reason: string
 {
